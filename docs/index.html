@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LibreNMS Device Importer | CSV Import and Export</title>
+  <meta name="description" content="Import and export LibreNMS monitoring devices with CSV files. Install the open-source Device Importer plugin and find the required CSV column names.">
+  <link rel="canonical" href="https://daryl-peterson.github.io/librenms-device-importer/">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./">LibreNMS Device Importer</a>
+      <nav aria-label="Main navigation">
+        <a href="#install">Install</a>
+        <a href="#csv">CSV format</a>
+        <a href="https://github.com/daryl-peterson/librenms-device-importer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <div>
+          <h1>LibreNMS Device Importer</h1>
+          <p>Import monitoring devices into LibreNMS from a CSV file and export your existing devices in the same format.</p>
+          <a class="button" href="#install">Install the plugin</a>
+        </div>
+        <img src="device-importer.png" width="786" height="349" alt="The Device Importer plugin in LibreNMS, with Settings, Export and Upload tabs">
+      </div>
+    </section>
+
+    <div class="wrap guides">
+      <section id="install">
+        <h2>Install and configure</h2>
+        <p>Run this from your LibreNMS installation directory as the LibreNMS user. The command installs the development version.</p>
+        <pre><code>lnms plugin:add daryl-peterson/librenms-device-importer @dev</code></pre>
+        <p>Set up the importer database and configure the queue before uploading a CSV. The repository README has the database and cron setup for the published version.</p>
+        <a href="https://github.com/daryl-peterson/librenms-device-importer#readme">Read the full setup instructions</a>
+      </section>
+
+      <section id="csv">
+        <h2>Import and export CSV files</h2>
+        <p>Open Device Importer in LibreNMS and use the upload screen to import your file. Start with an export from the plugin, or use these column names in this order.</p>
+        <pre><code>hostname,hardware,serial,os,snmpver,community,snmp_disable</code></pre>
+        <p>The Export screen downloads your device list. Exported CSVs may contain SNMP community strings, so store and share them as credentials.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>LibreNMS Device Importer</span>
+      <a href="https://github.com/daryl-peterson/librenms-device-importer/issues">Report an issue</a>
+      <a href="https://packagist.org/packages/daryl-peterson/librenms-device-importer">Packagist</a>
+    </div>
+  </footer>
+</body>
+</html>

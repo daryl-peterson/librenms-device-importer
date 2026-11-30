@@ -1,0 +1,100 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  color: #172638;
+  background: #fff;
+  line-height: 1.6;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: #07558d; text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: .13em; }
+a:focus-visible { outline: .18rem solid currentColor; outline-offset: .28rem; }
+
+.wrap {
+  width: min(71rem, 100% - 3rem);
+  margin-inline: auto;
+}
+
+.site-header { border-bottom: 1px solid #dce5eb; }
+
+.header-inner, .footer-inner, nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .6rem 1.35rem;
+}
+
+.header-inner { justify-content: space-between; padding-block: 1.05rem; }
+.brand { color: inherit; font-weight: 750; text-decoration: none; }
+nav a { font-weight: 600; }
+
+.hero { background: #eef5f8; border-bottom: 1px solid #dce5eb; }
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  gap: clamp(1.7rem, 5vw, 4.5rem);
+  align-items: center;
+  padding-block: clamp(2.6rem, 8vw, 6rem);
+}
+
+h1, h2 { line-height: 1.12; }
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.6rem, 6vw, 4.4rem);
+  letter-spacing: -.045em;
+}
+
+.hero p { margin: 1.2rem 0 1.6rem; max-width: 38ch; font-size: 1.18rem; }
+
+.hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #b7c9d6;
+  border-radius: .6rem;
+  box-shadow: 0 .9rem 2rem #19384a1c;
+}
+
+.button {
+  display: inline-block;
+  padding: .65rem 1.1rem;
+  border-radius: .35rem;
+  background: #07558d;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.button:hover { background: #063d67; }
+.button:focus-visible { outline-color: #07558d; }
+.guides { padding-block: 2.8rem 3.5rem; }
+.guides section { max-width: 48rem; scroll-margin-top: 1rem; }
+.guides section + section { margin-top: 2.6rem; padding-top: 2rem; border-top: 1px solid #dce5eb; }
+h2 { margin: 0 0 .75rem; font-size: clamp(1.65rem, 3vw, 2rem); }
+
+pre {
+  overflow-x: auto;
+  padding: .9rem 1rem;
+  border: 1px solid #dce5eb;
+  border-radius: .35rem;
+  background: #f4f7f9;
+}
+
+code { font-size: .88rem; }
+footer { border-top: 1px solid #dce5eb; }
+.footer-inner { padding-block: 1.4rem; }
+.footer-inner span { margin-right: auto; font-weight: 700; }
+
+@media (max-width: 47rem) {
+  .hero-inner { grid-template-columns: minmax(0, 1fr); }
+  .hero img { max-width: 38rem; }
+}
+
+@media (max-width: 30rem) {
+  .wrap { width: calc(100% - 2rem); }
+  .header-inner { align-items: flex-start; flex-direction: column; }
+}
